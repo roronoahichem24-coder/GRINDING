@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fit & Mindful Life</title>
+  <meta name="description" content="Train smart, eat well, live mindfully — a clean, modern guide with tips, quotes, images, and workout videos." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6fbf9;
+      --card:#ffffff;
+      --text:#1a1f2b;
+      --muted:#6b7280;
+      --brand:#1ea77a;
+      --brand-ghost:#e8fff6;
+      --shadow:0 10px 30px rgba(0,0,0,.06);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.6; scroll-behavior:smooth;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+    /* Header / Nav */
+    .header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:var(--shadow)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo{width:36px;height:36px}
+    .menu{display:flex;gap:18px}
+    .menu a{color:var(--text);text-decoration:none;font-weight:600;opacity:.9;position:relative}
+    .menu a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--brand);transition:.25s}
+    .menu a:hover::after{width:100%}
+    .menu-toggle{display:none;border:0;background:transparent;font-size:24px}
+
+    /* Hero */
+    .hero{padding:60px 0;background:linear-gradient(180deg,#f9fffc,transparent)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .hero-text h1{font-size:44px;line-height:1.1;margin:0 0 10px}
+    .hero-text p{color:var(--muted);margin-bottom:16px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;margin-right:10px}
+    .primary{background:var(--brand);color:#fff;box-shadow:0 10px 20px rgba(30,167,122,.25)}
+    .ghost{background:var(--brand-ghost);color:var(--brand)}
+    .hero-media img{width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* Quotes */
+    .quotes{padding:20px 0}
+    .quotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quotes blockquote{background:var(--card);border-left:6px solid var(--brand);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+
+    /* Sections */
+    .section{padding:60px 0}
+    .section.alt{background:#eef8f4}
+    .lead{color:var(--muted);max-width:760px}
+    .sub{margin-top:26px}
+    .dim{color:var(--muted)}
+
+    /* Cards */
+    .cards{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .card.compact img{height:180px;object-fit:cover}
+    .card img{width:100%;height:220px;object-fit:cover;display:block}
+    .card-body{padding:16px}
+    .card-body h3{margin:0 0 8px}
+    .card-body ul{margin:0;padding-left:18px}
+
+    /* Videos */
+    .video-grid{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .video{width:100%;aspect-ratio:16/9;border-radius:12px;box-shadow:var(--shadow)}
+
+    /* Nutrition split */
+    .split{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;margin-top:14px}
+    .image-stack{position:relative}
+    .image-stack img{width:100%;border-radius:16px;box-shadow:var(--shadow)}
+    .image-stack .stacked{position:absolute;right:-10%;bottom:-10%;width:70%;border:6px solid #fff}
+
+    /* Affirmation */
+    .affirm{margin-top:24px;background:var(--card);padding:18px;border-radius:14px;box-shadow:var(--shadow);text-align:center;font-weight:700}
+
+    /* Footer */
+    .cta{display:flex;gap:12px;margin-top:12px}
+    .footer{padding:32px 0;background:#0f172a;color:#e2e8f0;margin-top:40px}
+    .footer-grid{display:flex;align-items:center;justify-content:space-between}
+    .footer a{color:#a7f3d0;text-decoration:none}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .image-stack .stacked{position:relative;right:auto;bottom:auto;width:90%;display:block;margin:12px auto 0;border-width:4px}
+      .cards{grid-template-columns:1fr 1fr}
+      .video-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 600px){
+      .menu{display:none;position:absolute;top:64px;right:16px;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:12px;flex-direction:column}
+      .menu.show{display:flex}
+      .menu-toggle{display:block}
+      .quotes-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .video-grid{grid-template-columns:1fr}
+      .hero-text h1{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header class="header">
+    <div class="container nav">
+      <div class="brand">
+        <!-- Simple SVG logo -->
+        <svg viewBox="0 0 64 64" class="logo" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#e8fff6"></circle>
+          <path d="M18 40h6l4-12 6 16 4-10h8" fill="none" stroke="#1ea77a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>Fit & Mindful Life</span>
+      </div>
+      <nav class="menu">
+        <a href="#home">Home</a>
+        <a href="#training">Gym Training</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#mindfulness">Mindfulness</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Build strength. Eat clean. Think clearly.</h1>
+        <p>Your practical guide to training, nutrition, and mindfulness — crafted to help you level up without the noise.</p>
+        <a href="#training" class="btn primary">Start Training</a>
+        <a href="#mindfulness" class="btn ghost">Find Calm</a>
+      </div>
+      <div class="hero-media">
+        <img src="https://source.unsplash.com/900x700/?fitness,gym" alt="Athlete training in a modern gym" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Quotes strip -->
+  <section class="quotes">
+    <div class="container quotes-grid">
+      <blockquote>“Discipline is choosing what you want most over what you want now.”</blockquote>
+      <blockquote>“You don’t need perfect. You need consistent.”</blockquote>
+      <blockquote>“Train the body, coach the mind, nourish the soul.”</blockquote>
+    </div>
+  </section>
+
+  <!-- Training -->
+  <section id="training" class="section">
+    <div class="container">
+      <h2>Gym Training by Goal</h2>
+      <p class="lead">Pick your goal and follow a simple structure. Focus on compounds, track your lifts, recover well.</p>
+
+      <div class="cards">
+        <article class="card">
+          <img src="https://source.unsplash.com/800x600/?strength,barbell" alt="Barbell training" loading="lazy">
+          <div class="card-body">
+            <h3>Muscle Gain</h3>
+            <ul>
+              <li>4–5 days/week: Push • Pull • Legs • Upper/Lower</li>
+              <li>6–12 reps, 8–16 hard sets per muscle/week</li>
+              <li>Progressive overload: +reps, +sets, or +weight weekly</li>
+              <li>Compounds first: Squat, Bench, Deadlift, Row, Press</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://source.unsplash.com/800x600/?hiit,cardio" alt="HIIT training" loading="lazy">
+          <div class="card-body">
+            <h3>Fat Loss</h3>
+            <ul>
+              <li>3–4 strength sessions + 2–3 cardio (HIIT or Zone 2)</li>
+              <li>Keep steps high: 7k–10k/day</li>
+              <li>Calorie deficit from food + activity</li>
+              <li>Protein high to keep muscle</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://source.unsplash.com/800x600/?endurance,running" alt="Endurance training" loading="lazy">
+          <div class="card-body">
+            <h3>Endurance</h3>
+            <ul>
+              <li>2–3 strength sessions + 3–4 endurance workouts</li>
+              <li>Tempo, intervals, and long easy days</li>
+              <li>Higher reps, controlled tempo, joint-friendly</li>
+              <li>Fuel with carbs around sessions</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub">Exercise Demonstrations (YouTube)</h3>
+      <p class="dim">These are embedded videos. Replace the VIDEO_IDs with any YouTube links you prefer.</p>
+      <div class="video-grid">
+        <!-- Example: Morning yoga flow -->
+        <iframe class="video" src="https://www.youtube.com/embed/UBMk30rjy0o" title="20-Minute Morning Yoga" frameborder="0" allowfullscreen loading="lazy"></iframe>
+        <!-- Replace VIDEO_ID_1 / _2 with IDs from your favorite workout videos -->
+        <iframe class="video" src="https://www.youtube.com/embed/VIDEO_ID_1" title="Workout Video 1" frameborder="0" allowfullscreen loading="lazy"></iframe>
+        <iframe class="video" src="https://www.youtube.com/embed/VIDEO_ID_2" title="Workout Video 2" frameborder="0" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nutrition -->
+  <section id="nutrition" class="section alt">
+    <div class="container">
+      <h2>Nutrition — Simple & Sustainable</h2>
+      <div class="split">
+        <div>
+          <p class="lead">Aim for balanced plates, enough protein, and meals you actually like. Consistency beats extremes.</p>
+          <ul class="checklist">
+            <li>Plate method: 1/2 veggies, 1/4 protein, 1/4 carbs + healthy fats</li>
+            <li>Protein target: ~1.6–2.2 g/kg bodyweight</li>
+            <li>Hydration: 2–3 L water/day; more if training hard</li>
+            <li>Meal prep 1–2×/week to reduce decision fatigue</li>
+            <li>80/20 rule: whole foods most of the time, enjoy the rest</li>
+          </ul>
+        </div>
+        <div class="image-stack">
+          <img src="https://source.unsplash.com/800x600/?healthy,food" alt="Healthy meal" loading="lazy">
+          <img src="https://source.unsplash.com/700x500/?salad,protein" alt="Protein salad" class="stacked" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mindfulness -->
+  <section id="mindfulness" class="section">
+    <div class="container">
+      <h2>Mindfulness & Self-Love</h2>
+      <div class="cards">
+        <article class="card compact">
+          <img src="https://source.unsplash.com/800x600/?meditation,calm" alt="Meditation outside" loading="lazy">
+          <div class="card-body">
+            <h3>Daily Practices</h3>
+            <ul>
+              <li>5–10 minutes of breathing or guided meditation</li>
+              <li>Gratitude list: 3 things each morning</li>
+              <li>Screen breaks: 5 minutes off every hour</li>
+              <li>Evening wind-down: read, stretch, journal</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card compact">
+          <img src="https://source.unsplash.com/800x600/?journal,selfcare" alt="Journal and tea" loading="lazy">
+          <div class="card-body">
+            <h3>Self-Talk</h3>
+            <ul>
+              <li>Speak to yourself like you would to a friend</li>
+              <li>Replace “I can’t” with “I’m learning to”</li>
+              <li>Track wins: one small win per day</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card compact">
+          <img src="https://source.unsplash.com/800x600/?nature,walking" alt="Nature walk" loading="lazy">
+          <div class="card-body">
+            <h3>Stress Reset</h3>
+            <ul>
+              <li>10-minute walk outdoors after meals</li>
+              <li>Slow nasal breathing: 4 in, 6 out × 10</li>
+              <li>Limit caffeine 8 hours before sleep</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div class="affirm">
+        <p>“You are allowed to be a work in progress and a masterpiece at the same time.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section alt">
+    <div class="container">
+      <h2>About This Project</h2>
+      <p>This site is made for anyone who wants a clear, noise-free path to improve strength, fitness, and mental clarity. Built with a clean, mobile-first design, it’s easy to read, quick to use, and ready to grow with you.</p>
+      <div class="cta">
+        <a class="btn primary" href="#training">Start Your Plan</a>
+        <a class="btn ghost" href="#nutrition">Plan Your Meals</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Fit & Mindful Life</strong>
+        <p class="dim">© 2025 • Built for clarity and consistency.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#training">Training</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#mindfulness">Mindfulness</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('.menu');
+    if (toggle && menu){
+      toggle.addEventListener('click', ()=> menu.classList.toggle('show'));
+    }
+    // Active link fade on scroll
+    const links = document.querySelectorAll('nav a');
+    const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+    function onScroll(){
+      const y = window.scrollY + 120;
+      let activeIndex = 0;
+      sections.forEach((sec, i)=>{ if (sec && sec.offsetTop <= y) activeIndex = i; });
+      links.forEach((a,i)=> a.style.opacity = i===activeIndex ? '1' : '.7');
+    }
+    document.addEventListener('scroll', onScroll);
+    onScroll();
+  </script>
+</body>
+            </html>
